@@ -46,3 +46,5 @@ None.
 ## Repository Reference
 
 All data is stored in a single SQLite database file at the path provided to `SchedulerLeaseStore(db_path=...)`. The table is created lazily on first access via `_ensure_ready()`. All reads and writes use standard `sqlite3` transactions with `BEGIN IMMEDIATE` for serialization under concurrent access.
+
+`SchedulerLeaseStore(db_path=..., sqlite_timeout_s=5.0, clock=time.time)` passes `sqlite_timeout_s` to `sqlite3.connect()` and uses `clock()` for epoch expiry calculations. When `try_acquire()` or `renew()` exhaust that timeout because another writer holds the database lock, they return `False` instead of propagating `sqlite3.OperationalError: database is locked`.

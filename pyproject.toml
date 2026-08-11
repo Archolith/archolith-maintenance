@@ -5,10 +5,27 @@ build-backend = "hatchling.build"
 [project]
 name = "archolith-maintenance"
 version = "0.1.0"
-description = "Shared background-maintenance substrate (single-leader leasing, leased loop) for archolith projects."
+description = "Shared Archolith maintenance substrate for single-leader leasing and token accounting."
+readme = "README.md"
 authors = [{ name = "Charles Harvey", email = "ctharvey@me.com" }]
 requires-python = ">=3.11"
+license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+keywords = ["archolith", "sqlite", "leader-election", "token-accounting"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Archolith/archolith-maintenance"
+Issues = "https://github.com/Archolith/archolith-maintenance/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3.0"]

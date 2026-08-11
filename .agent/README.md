@@ -6,6 +6,7 @@
 
 | File | Purpose |
 |------|---------|
+| `../README.md` | Public/package-facing overview, install, and API examples |
 | `architecture.md` | System design, data flow, tech stack, config/env reference |
 | `data_models.md` | Entities, DTOs, enums, converters, repository reference |
 | `CHANGELOG.md` | Running log of changes, most recent first |
@@ -15,6 +16,10 @@
 
 - `SchedulerLeaseStore` — SQLite-backed single-leader lease store for background workers.
 - `token_accounting` — canonical text token counting, tokenizer selection, and fallback heuristics. Consumer projects may add their own framing, floors, margins, or reporting DTOs, but should not reimplement fallback policy.
+
+## CI
+
+`.github/workflows/ci.yml` runs the pytest suite on Python 3.11 and 3.12.
 
 ## Maintenance Rules
 

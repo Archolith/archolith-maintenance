@@ -1,9 +1,10 @@
-"""archolith-maintenance — shared background-maintenance substrate.
+"""archolith-maintenance - shared background-maintenance substrate.
 
-Generic, domain-agnostic machinery extracted from cth.mcp.memory's proven
-scheduler: single-leader leasing (and, in later slices, a leased periodic loop
-skeleton + backoff/queue-health helpers). Consumed by archolith-context's curator
-worker; cth.memory will converge onto it at the archolith.memory rename.
+Generic, domain-agnostic machinery extracted from the prior cth.mcp.memory
+scheduler and kept as a shared Archolith substrate. Current surfaces provide
+single-leader leasing and token-accounting helpers for archolith-context,
+archolith-filter, archolith-bench, archolith-mcp-audit, and future Mhir
+convergence work.
 """
 
 from __future__ import annotations

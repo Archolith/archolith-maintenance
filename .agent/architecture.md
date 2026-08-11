@@ -33,8 +33,8 @@
 - **Purpose:** Manages SQLite-backed leases for single-leader election.
 - **Lazy init:** Thread-safe `_ensure_ready()` creates the table on first access.
 - **Public API:**
-  - `try_acquire(lease_name, owner_id, owner_pid, lease_duration_s) -> bool` — acquires if free/expired/already-owned; succeeds once per acquisition window.
-  - `renew(lease_name, owner_id, owner_pid, lease_duration_s) -> bool` — extends expiry only if caller is current owner; false if ownership lost.
+  - `try_acquire(lease_name, owner_id, owner_pid, lease_duration_s) -> bool` — acquires if free/expired/already-owned; succeeds once per acquisition window; returns false if the SQLite database stays locked past `sqlite_timeout_s`.
+  - `renew(lease_name, owner_id, owner_pid, lease_duration_s) -> bool` — extends expiry only if caller is current owner; false if ownership lost, the lease is missing, or the SQLite database stays locked past `sqlite_timeout_s`.
   - `release(lease_name, owner_id) -> None` — deletes lease row; idempotent.
   - `fetch(lease_name) -> dict | None` — returns lease record with computed `expired` boolean; None if not found.
   - `force_acquire(lease_name, owner_id, owner_pid, lease_duration_s) -> dict | None` — overrides any holder; returns the prior owner (with `expired` flag) or None.
@@ -43,6 +43,10 @@
   - Expiry is checked as `lease_expires_at <= now` (epoch seconds).
   - All SQL operations use `BEGIN IMMEDIATE` for serialization under concurrent writes.
   - Hostname and timestamps are recorded for diagnostics.
+  - Same-owner `try_acquire()` preserves the original `started_at` and only updates heartbeat/expiry fields.
+  - `sqlite_timeout_s` is configurable per store and defaults to the stdlib SQLite 5-second timeout.
+  - `_ensure_ready()` enables SQLite WAL mode to reduce read/write blocking.
+  - `clock` is injectable for deterministic expiry tests.
 
 ### `SchedulerLeaseStoreProtocol`
 Structural contract (Protocol) for any object implementing the lease store interface. Enables polymorphism and mocking in consumers.
@@ -60,7 +64,7 @@ Structural contract (Protocol) for any object implementing the lease store inter
 
 ## Configuration / Environment Variables
 
-None. The only required lease input is `db_path` (file path to SQLite database). Token accounting has no configuration; callers choose encoding and surface-specific floors/margins.
+The only required lease input is `db_path` (file path to SQLite database). `sqlite_timeout_s` is optional and defaults to 5.0 seconds; it controls how long SQLite waits for a busy database before `try_acquire()` or `renew()` returns false. `clock` is optional and defaults to `time.time`; tests can inject a deterministic clock. Token accounting has no configuration; callers choose encoding and surface-specific floors/margins.
 
 ## External Dependencies
 
