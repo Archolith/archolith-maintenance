@@ -60,4 +60,4 @@ When `tiktoken` is available, token counts use the requested encoding. Without i
 
 ## Status
 
-`archolith-maintenance` is an internal Archolith package and is not currently published on PyPI. Package metadata declares `LicenseRef-PolyForm-Noncommercial-1.0.0`, matching the sibling launch-track packages.
+`archolith-maintenance` is an internal Archolith package and is not currently published on PyPI. Package metadata declares `Apache-2.0`, matching the sibling launch-track packages.

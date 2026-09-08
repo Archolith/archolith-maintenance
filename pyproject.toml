@@ -9,7 +9,7 @@ description = "Shared Archolith maintenance substrate for single-leader leasing 
 readme = "README.md"
 authors = [{ name = "Charles Harvey", email = "ctharvey@me.com" }]
 requires-python = ">=3.11"
-license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+license = "Apache-2.0"
 keywords = ["archolith", "sqlite", "leader-election", "token-accounting"]
 classifiers = [
     "Development Status :: 3 - Alpha",
